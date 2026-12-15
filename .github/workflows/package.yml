@@ -49,6 +49,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: UniXNU/uefi-sheng
+          ref: e0dcc1144a02979a356271fa620bddb945475460
           path: uefi-sheng
           submodules: recursive
       - name: root partition name (ipados)
@@ -71,6 +72,10 @@ jobs:
       - name: apply UniXNU outlined tail-call PAC fix
         run: |
           git -C UniXNU apply "$GITHUB_WORKSPACE/device/.github/patches/rust-pac-outlined-tailcall.patch"
+      - name: guard macOS-only pager close hook
+        run: |
+          git -C UniXNU submodule update --init --recursive -- drivers/Adreno740
+          python3 device/scripts/guard-adreno-pager-close.py UniXNU
       - name: tools
         run: |
           brew install dtc llvm lld cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup zstd blacktop/tap/ipsw
