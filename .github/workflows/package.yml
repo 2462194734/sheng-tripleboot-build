@@ -68,6 +68,9 @@ jobs:
       - name: pin moved Ath12kWifi source revisions
         run: |
           git -C device/drivers/Ath12kWifi apply "$GITHUB_WORKSPACE/device/.github/patches/ath12k-fetch-sources.patch"
+      - name: apply UniXNU outlined tail-call PAC fix
+        run: |
+          git -C UniXNU apply "$GITHUB_WORKSPACE/device/.github/patches/rust-pac-outlined-tailcall.patch"
       - name: tools
         run: |
           brew install dtc llvm lld cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup zstd blacktop/tap/ipsw
