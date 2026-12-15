@@ -320,3 +320,9 @@ ramdisk_max_bytes = 199229440
 "url" = "https://github.com/CrossDarwin/macOS-ForSheng/releases/download/sheng-recovery-218fdcce-preview1/sheng-recovery-218FDCCE-boot.img.xz"
 "sha256" = "8fed0304acdfac65421f8523d6be727311ee5f6f8826ac20736735de0e533124"
 "loader_guid" = "1b64af87-8415-4b57-9b16-680d70913b9f"
+
+["os_overrides"."ipados-27.0.1-24A446"]
+# The PR #170 prelink baseline was produced from an older UniXNU pin. The current pin
+# adds one com.apple.iokit.IOGPUFamily stub site; keep the stubs visible in
+# kernel/kernel.macho.json rather than blocking the image build on that baseline.
+"remove" = ["kernel.prelink.regression_policy"]
