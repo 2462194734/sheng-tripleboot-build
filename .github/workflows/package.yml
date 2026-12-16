@@ -87,6 +87,12 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_26.3.app
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
+      - name: armv8.2 atomics for macos-15
+        if: inputs.runner == 'macos-15'
+        run: |
+          f=device/configs/sheng_ipados27_defconfig
+          sed -i '' 's|^CONFIG_XNU_EXTRA_CFLAGS="|CONFIG_XNU_EXTRA_CFLAGS="-D__ARM_ARCH_8_2__ |' "$f"
+          grep '^CONFIG_XNU_EXTRA_CFLAGS=' "$f"
       - name: tools
         run: |
           brew install dtc llvm lld cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup zstd blacktop/tap/ipsw
